@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keyboard Cleaner</title>
+<meta name="claude:search" content="A keyboard cleaning mode for the browser. Press start, and every keystroke is captured and ignored so you can wipe your keys without typing anything. An animated on-screen keyboard with soap bubbles shows each key you touch and tracks how many keys you have cleaned. Also known as a keyboard lock or keyboard wipe tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="tailwind-config.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans relative overflow-x-hidden">
+<div id="bubbles" class="fixed inset-0 overflow-hidden" aria-hidden="true"></div>
+
+<main class="relative mx-auto w-full max-w-[1000px] p-4 sm:p-8">
+  <header class="mb-6 animate-rise">
+    <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl">Keyboard cleaner</h1>
+    <p class="mt-2 max-w-prose leading-relaxed text-muted">Start cleaning mode, then wipe your keys. Every keystroke is caught and ignored, so nothing gets typed. Keys turn teal as you touch them.</p>
+  </header>
+
+  <section class="mb-5 flex flex-wrap items-center gap-3 animate-rise" style="animation-delay:.12s">
+    <button id="start" class="rounded-xl bg-accent px-6 py-3 font-semibold text-bg shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 focus-visible:outline focus-visible:outline-4 focus-visible:outline-down">Start cleaning</button>
+    <button id="finish" hidden class="rounded-xl px-6 py-3 font-semibold ring-2 ring-edge transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-down">Finish</button>
+    <button id="reset" class="rounded-xl px-6 py-3 font-semibold ring-2 ring-edge transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-down">Reset keys</button>
+    <span id="state" class="ml-auto inline-flex items-center gap-2 rounded-full bg-panel px-4 py-2 text-sm font-semibold ring-1 ring-edge">
+      <span id="dot" class="h-2.5 w-2.5 rounded-full bg-muted"></span><span id="stateText">Not cleaning</span>
+    </span>
+  </section>
+
+  <section class="mb-5 grid grid-cols-3 gap-3 animate-rise" style="animation-delay:.22s">
+    <div class="rounded-2xl bg-panel p-4 ring-1 ring-edge">
+      <div class="text-sm text-muted">Keys touched</div>
+      <div class="text-2xl font-extrabold tabular-nums sm:text-3xl"><span id="count">0</span><span class="text-base font-semibold text-muted"> / <span id="total">0</span></span></div>
+    </div>
+    <div class="rounded-2xl bg-panel p-4 ring-1 ring-edge">
+      <div class="text-sm text-muted">Time</div>
+      <div id="time" class="text-2xl font-extrabold tabular-nums sm:text-3xl">0:00</div>
+    </div>
+    <div class="rounded-2xl bg-panel p-4 ring-1 ring-edge">
+      <div class="text-sm text-muted">Clean</div>
+      <div id="pct" class="text-2xl font-extrabold tabular-nums sm:text-3xl">0%</div>
+    </div>
+  </section>
+
+  <div class="mb-5 h-2.5 overflow-hidden rounded-full bg-panel ring-1 ring-edge animate-rise" style="animation-delay:.3s" aria-hidden="true">
+    <div id="bar" class="bar-fill h-full w-0 rounded-full transition-all duration-300 animate-shimmer"></div>
+  </div>
+
+  <div id="board" aria-label="On-screen keyboard" class="flex flex-col gap-1 rounded-3xl bg-panel p-2 shadow-xl ring-1 ring-edge sm:gap-1.5 sm:p-4 animate-rise" style="animation-delay:.38s"></div>
+  <div id="hold" class="mt-3 h-1 w-0 rounded-full bg-warn"></div>
+
+  <p id="done" class="mt-5 hidden rounded-2xl bg-panel px-5 py-4 text-lg font-semibold text-accent ring-1 ring-edge">Every key touched. Your keyboard is clean.</p>
+  <p class="mt-5 max-w-prose text-sm leading-relaxed text-muted">To stop with the keyboard, hold Esc for 3 seconds. Or click Finish with your mouse or trackpad. Browsers can’t block a few system shortcuts (for example Ctrl+Alt+Del, Cmd+Q or the power key), so avoid pressing those. This page needs a physical keyboard.</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

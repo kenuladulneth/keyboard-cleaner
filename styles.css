@@ -1,0 +1,31 @@
+:root{
+  --bg:#e9f2f3; --panel:#f7fbfb; --key:#ffffff; --key-edge:#b9cfd2; --ink:#16313a; --muted:#587278;
+  --touched:#bfe6df; --down:#13a38f; --down-ink:#ffffff; --accent:#0e6e7e; --warn:#b3412c; --bubble:#ffffff;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f1e22; --panel:#162a30; --key:#1f3a41; --key-edge:#0a1518; --ink:#e3f1f2; --muted:#8fb0b5;
+    --touched:#1d5a57; --down:#3fd6bf; --down-ink:#06201c; --accent:#5ccfe0; --warn:#ff8c73; --bubble:#5ccfe0;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1e22; --panel:#162a30; --key:#1f3a41; --key-edge:#0a1518; --ink:#e3f1f2; --muted:#8fb0b5;
+  --touched:#1d5a57; --down:#3fd6bf; --down-ink:#06201c; --accent:#5ccfe0; --warn:#ff8c73; --bubble:#5ccfe0;
+}
+html{height:100%}
+body{min-height:100%;background:var(--bg);color:var(--ink);transition:background .4s}
+.k{position:relative;overflow:hidden;flex:var(--w,1) 1 0;min-width:0;height:clamp(30px,6.2vw,58px);display:flex;align-items:center;justify-content:center;background:var(--key);border-radius:clamp(4px,.8vw,8px);box-shadow:0 2px 0 var(--key-edge);font-size:clamp(9px,1.5vw,15px);font-weight:600;transition:background .25s,transform .08s,box-shadow .08s,color .2s;user-select:none}
+.k.t{background:var(--touched)}
+.k.d{background:var(--down);color:var(--down-ink);transform:translateY(2px) scale(.97);box-shadow:0 0 0 var(--key-edge)}
+.k .rp{position:absolute;inset:0;margin:auto;width:60%;aspect-ratio:1;border-radius:50%;background:var(--bubble);pointer-events:none}
+.bubble{position:absolute;bottom:-80px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--bubble),transparent 70%);border:1px solid var(--key-edge);opacity:0;pointer-events:none}
+body.cleaning .bubble{animation-duration:calc(var(--dur) * .55)}
+.bar-fill{background-image:linear-gradient(90deg,var(--down),var(--accent),var(--down));background-size:200% 100%}
+.sp{position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){
+  .bubble{display:none}
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
