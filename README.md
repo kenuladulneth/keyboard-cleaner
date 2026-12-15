@@ -40,9 +40,7 @@
 
 1. Project demo link:
 
-   ```bash
-   git clone https://github.com/YOUR_GITHUB_USERNAME/keyboard-cleaner.git
-   ```
+    https://kenuladulneth.github.io/keyboard-cleaner/
 
 2. Navigate to the project folder:
 
